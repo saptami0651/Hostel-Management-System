@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>Hostel Management — Admin Panel</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, {{ name }} (Admin)</h2>
+
+        <section>
+            <h3>Create Warden</h3>
+            <form method="POST" action="{{ url_for('create_warden') }}">
+                <input type="text" name="name" placeholder="Warden Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Create Warden</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Existing Wardens</h3>
+            <table>
+                <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+                {% for w in wardens.itertuples() %}
+                    <tr>
+                        <td>{{ w.user_id }}</td>
+                        <td>{{ w.name }}</td>
+                        <td>{{ w.email }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </section>
+        <section class="section">
+            <h3>Complaints Overview</h3>
+            <table>
+                <tr><th>Complaint ID</th><th>Student</th><th>Description</th><th>Status</th></tr>
+                {% for c in complaints.itertuples() %}
+                    <tr><td>{{ c.id }}</td><td>{{ c.student_name }}</td><td>{{ c.description }}</td><td>{{ c.status }}</td></tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <section class="section">
+            <h3>Room Management</h3>
+            <table>
+                <tr><th>Room No</th><th>Capacity</th><th>Occupied</th></tr>
+                {% for r in rooms.itertuples() %}
+                    <tr><td>{{ r.room_no }}</td><td>{{ r.capacity }}</td><td>{{ r.occupied }}</td></tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>

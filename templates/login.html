@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card">
+  <div class="auth-left">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage hostels, rooms, attendance and complaints.</p>
+    <form method="post" id="loginForm" class="form">
+      <label>Username</label>
+      <input id="user_id" name="user_id" type="text" placeholder="e.g. admin" required>
+
+      <label>Password</label>
+      <input id="password" name="password" type="password" placeholder="Your password" required>
+
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div class="auth-right">
+    <h2>Hostel Manager</h2>
+    <p class="accent">Clean • Fast • Minimal</p>
+    <div class="info">
+      <p><strong>Admin</strong> — manage wardens & hostels</p>
+      <p><strong>Warden</strong> — create students & allot rooms</p>
+      <p><strong>Student</strong> — view allotment & raise complaints</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

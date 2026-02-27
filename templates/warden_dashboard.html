@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warden Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/warden.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>Hostel Management — Warden Panel</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, {{ name }} (Warden)</h2>
+
+        <section>
+            <h3>Create Student</h3>
+            <form method="POST" action="{{ url_for('create_student') }}">
+                <input type="text" name="name" placeholder="Student Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Create Student</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Students List</h3>
+            <table>
+                <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+                {% for s in students.itertuples() %}
+                    <tr>
+                        <td>{{ s.user_id }}</td>
+                        <td>{{ s.name }}</td>
+                        <td>{{ s.email }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </section>
+        <section class="section">
+            <h3>Complaints from Students</h3>
+            <table>
+                <tr><th>ID</th><th>Student</th><th>Description</th><th>Status</th></tr>
+                {% for c in complaints.itertuples() %}
+                    <tr><td>{{ c.id }}</td><td>{{ c.student_name }}</td><td>{{ c.description }}</td><td>{{ c.status }}</td></tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <section class="section">
+            <h3>Attendance</h3>
+            <table>
+                <tr><th>Student</th><th>Date</th><th>Status</th></tr>
+                {% for a in attendance.itertuples() %}
+                    <tr><td>{{ a.student_name }}</td><td>{{ a.date }}</td><td>{{ a.status }}</td></tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>

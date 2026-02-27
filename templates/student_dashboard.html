@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>Hostel Management — Student Portal</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, {{ name }} (Student)</h2>
+
+        <section>
+            <h3>Your Details</h3>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Student ID:</strong> {{ user_id }}</p>
+        </section>
+
+        <section>
+            <h3>Raise Complaint</h3>
+            <form method="POST" action="{{ url_for('raise_complaint') }}">
+                <input type="text" name="subject" placeholder="Complaint Subject" required>
+                <input type="text" name="description" placeholder="Describe your issue" required>
+                <button type="submit">Submit Complaint</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Your Complaints</h3>
+            <table>
+                <tr><th>ID</th><th>Subject</th><th>Description</th><th>Status</th></tr>
+                {% for c in complaints.itertuples() %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>{{ c.subject }}</td>
+                        <td>{{ c.description }}</td>
+                        <td>{{ c.status }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>

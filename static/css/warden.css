@@ -1,0 +1,32 @@
+/* static/css/warden.css */
+body {
+  background: linear-gradient(to right, #4b6cb7, #182848);
+}
+
+.container {
+  background: #fff;
+  margin-top: 40px;
+  animation: fadeIn 0.5s ease;
+}
+
+h2 {
+  color: #1e3a8a;
+}
+
+h3 {
+  margin-top: 30px;
+  color: #2b4f81;
+}
+
+button {
+  background-color: #2563eb;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

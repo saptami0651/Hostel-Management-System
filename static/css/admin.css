@@ -1,0 +1,24 @@
+/* static/css/admin.css */
+body {
+  background: linear-gradient(to right, #2c3e50, #4ca1af);
+}
+
+.container {
+  background: white;
+  margin-top: 40px;
+  animation: fadeIn 0.4s ease-in;
+}
+
+h2 {
+  color: #2c3e50;
+}
+
+h3 {
+  margin-top: 30px;
+  color: #1f2a36;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
